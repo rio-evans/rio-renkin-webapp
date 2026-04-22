@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "errors": [],
+  "asset_references_checked": [],
+  "http_server_checked": true,
+  "note": "This version has no package.json, so Vercel will deploy it as static files without npm run build."
+}

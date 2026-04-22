@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>リオの錬金生活</title>
+  <meta name="description" content="異世界転生×借金返済×人生再建RPG" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1>リオの錬金生活</h1>
+        <p>静的Webアプリ版 / 画像同梱 / Vercelビルド不要</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><small>開始から</small><b id="dayCount">1日目</b></div>
+        <div class="stat"><small>Year / Month</small><b id="ym">1 / 4</b></div>
+        <div class="stat"><small>所持金</small><b id="money">125,760G</b></div>
+        <div class="stat"><small>返済進捗</small><b id="debtPct">0%</b></div>
+        <div class="stat"><small>ミリア状態</small><b id="miriaState">Lv2 慢性疲労</b></div>
+        <div class="stat"><small>闇落ち度</small><b id="darkPctTop">38</b></div>
+      </div>
+
+      <div class="topActions">
+        <button class="btn" id="saveBtn">保存</button>
+        <button class="btn" id="loadBtn">読込</button>
+        <button class="btn" id="resetBtn">初期化</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <nav class="nav">
+          <button data-screen="title" class="active">🎬 タイトル</button>
+          <button data-screen="hub">🏰 拠点</button>
+          <button data-screen="prologue">📖 プロローグ</button>
+          <button data-screen="bridge">🪄 現実連動</button>
+          <button data-screen="battle">⚔️ 返済バトル</button>
+          <button data-screen="miria">🕯️ ミリア状態</button>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <section id="title" class="screen active">
+          <div class="bg" style="background-image:url('./assets/title_bg.png')"></div>
+          <div class="veil"></div>
+          <div class="inner titleCenter">
+            <span class="badge">異世界転生 × 借金返済 × 人生再建RPG</span>
+            <h2>転生したら、借金農民だった。</h2>
+            <p>これは、借金を返すだけのゲームではない。現実の不安、家族への想い、取り返したい衝動、そして毎日の小さな記録を、リオの物語へ変えていくためのゲームだ。</p>
+            <div class="rowButtons center">
+              <button class="btn" data-go="prologue">プロローグを見る</button>
+              <button class="btn" data-go="hub">ゲームを始める</button>
+              <button class="btn" data-go="miria">ミリアを見る</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="hub" class="screen">
+          <div class="bg" style="background-image:url('./assets/hub_bg.png')"></div>
+          <div class="veil"></div>
+          <div class="inner">
+            <div class="hubGrid">
+              <div>
+                <div class="hero">
+                  <span class="badge" id="chapterBadge">第1章：借金農民、現実を見る</span>
+                  <h2>リオ・エヴァンス</h2>
+                  <p>31歳。初期職業は借金農民。会社員として毎月の給料を得ながら、返済・投資・副業・家庭・闇落ち分岐を攻略し、自由賢者を目指す。</p>
+                </div>
+                <div class="panel floatPanel">
+                  <h3>今の状態</h3>
+                  <div class="barrow"><span>返済進捗</span><div class="bar"><i id="barDebt"></i></div><b id="txtDebt">0</b></div>
+                  <div class="barrow"><span>幸福度</span><div class="bar pink"><i id="barHappy"></i></div><b id="txtHappy">78</b></div>
+                  <div class="barrow"><span>ストレス</span><div class="bar purple"><i id="barStress"></i></div><b id="txtStress">45</b></div>
+                  <div class="barrow"><span>信用</span><div class="bar blue"><i id="barTrust"></i></div><b id="txtTrust">62</b></div>
+                  <div class="barrow"><span>闇落ち度</span><div class="bar red"><i id="barDark"></i></div><b id="txtDark">38</b></div>
+                  <div class="rowButtons">
+                    <button class="btn" data-go="bridge">現実ログを記録</button>
+                    <button class="btn" data-go="battle">返済バトルへ</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="standWrap">
+                <div class="glow"></div>
+                <img class="stand" src="./assets/miria_home.png" alt="ミリア・エヴァンス" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="prologue" class="screen">
+          <div class="bg" style="background-image:url('./assets/prologue_bg.png')"></div>
+          <div class="veil"></div>
+          <div class="inner">
+            <div class="two alignEnd">
+              <div class="standWrap leftStand">
+                <img class="stand" src="./assets/miria_farm.png" alt="農婦姿のミリア" />
+              </div>
+              <div class="dialogue">
+                <span class="nameplate" id="pSpeaker">ミリア</span>
+                <div class="dialogueText" id="pText">「リオ、起きて。こんなところで寝ていたら、また体を壊すよ」</div>
+                <div class="rowButtons">
+                  <button class="btn" id="prevPrologue">前へ</button>
+                  <button class="btn" id="nextPrologue">次へ</button>
+                  <button class="btn" id="headacheBtn">頭痛演出</button>
+                  <button class="btn" data-go="bridge">現実クエストへ</button>
+                </div>
+                <div class="note" id="pIndex">1 / 6</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="bridge" class="screen">
+          <div class="bg" style="background-image:url('./assets/prologue_bg.png')"></div>
+          <div class="veil"></div>
+          <div class="inner">
+            <div class="two">
+              <div class="panel">
+                <h2>現実の行動を、物語に変える</h2>
+                <p>現実でやったことを入力すると、リオの物語として記録されます。借金返済や家計管理を、ただの数字ではなくストーリーとして積み上げます。</p>
+
+                <label>カテゴリ</label>
+                <select id="realCat" class="input">
+                  <option>返済</option>
+                  <option>支出記録</option>
+                  <option>副業</option>
+                  <option>投資</option>
+                  <option>家族</option>
+                  <option>誘惑</option>
+                  <option>闇落ち</option>
+                  <option>復帰</option>
+                  <option>仕事</option>
+                  <option>配信</option>
+                </select>
+
+                <label class="mt">今日の現実ログ</label>
+                <textarea id="realText" class="input" placeholder="例：奨学金を1万円返済した / 飲み会を一次会で帰った / 副業の投稿案を1つ作った"></textarea>
+
+                <div class="rowButtons">
+                  <button class="btn" id="addStoryBtn">ストーリー化する</button>
+                  <button class="btn" data-go="miria">ミリア状態を見る</button>
+                </div>
+              </div>
+
+              <div class="panel">
+                <h2 id="storyTitle">まだ記録されていません</h2>
+                <p id="storyBody">最初の現実クエストを1つ入力すると、ここにゲーム内ストーリーとして表示されます。</p>
+                <div class="note">現実ログ：<span id="storyRaw">---</span></div>
+              </div>
+            </div>
+
+            <div class="panel mtPanel">
+              <h3>ストーリー履歴</h3>
+              <div class="timeline" id="storyTimeline"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="battle" class="screen">
+          <div class="bg" style="background-image:url('./assets/battle_bg.png')"></div>
+          <div class="veil"></div>
+          <div class="inner">
+            <div class="battleLayout">
+              <div class="panel">
+                <h2>リオ側</h2>
+                <p>職業：<b id="battleClass">借金農民</b></p>
+                <div class="barrow"><span>所持金</span><div></div><b id="battleMoney">125,760G</b></div>
+                <div class="barrow"><span>ストレス</span><div class="bar purple"><i id="battleStressBar"></i></div><b id="battleStressTxt">45</b></div>
+                <div class="barrow"><span>闇落ち</span><div class="bar red"><i id="battleDarkBar"></i></div><b id="battleDarkTxt">38</b></div>
+              </div>
+
+              <div>
+                <h2 class="battleTitle">返済バトル</h2>
+                <div id="damagePop" class="damage">0%</div>
+                <div class="three">
+                  <button class="btn" data-attack="5000">小返済斬り 5,000G</button>
+                  <button class="btn" data-attack="10000">返済斬り 10,000G</button>
+                  <button class="btn danger" id="recklessBtn">無茶な一撃</button>
+                </div>
+                <div class="panel mtPanel">
+                  <h3>戦闘ログ</h3>
+                  <div class="timeline" id="battleLog"></div>
+                </div>
+              </div>
+
+              <div class="panel" id="bossPanel">
+                <h2>アコムドラゴン</h2>
+                <p>残HP：<b id="bossHp">1,070,246G</b></p>
+                <div class="bar red"><i id="bossBar"></i></div>
+                <p class="note">弱点：返済 / 家計記録 / 一撃逆転を狙わないこと</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="miria" class="screen">
+          <div class="bg" style="background-image:url('./assets/hub_bg.png')"></div>
+          <div class="veil"></div>
+          <div class="inner">
+            <div class="panel miriaCard">
+              <img class="portrait" src="./assets/miria_home.png" alt="ミリア・エヴァンス" />
+              <div>
+                <h2>ミリア・エヴァンス</h2>
+                <p>リオの妻。拠点の灯火。家計ヒーラー。ミリアの状態は、リオの行動と現実がそのまま反映される。</p>
+                <div class="barrow"><span>現在状態</span><div></div><b id="miriaStateBig">Lv2 慢性疲労</b></div>
+                <div class="barrow"><span>幸福度</span><div class="bar pink"><i id="miriaHappy"></i></div><b id="miriaHappyTxt">78</b></div>
+                <div class="barrow"><span>ストレス</span><div class="bar purple"><i id="miriaStress"></i></div><b id="miriaStressTxt">45</b></div>
+                <div class="barrow"><span>闇落ち影響</span><div class="bar red"><i id="miriaDark"></i></div><b id="miriaDarkTxt">38</b></div>
+              </div>
+            </div>
+
+            <div class="panel mtPanel condition">
+              <h3>ミリア状態段階表</h3>
+              <img src="./assets/miria_condition.png" alt="ミリア状態段階表" />
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
